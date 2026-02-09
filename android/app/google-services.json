@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "538268865589",
+    "project_id": "sports-blog-cb6b1",
+    "storage_bucket": "sports-blog-cb6b1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:538268865589:android:b5ce4fe5a7071453a10d7c",
+        "android_client_info": {
+          "package_name": "com.example.practice"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDJUTX3r0KGWLMD_X3dcEkjF3Gt5eZ97Oo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,76 @@
+mutation SeedDatabase @transaction @auth(level: PUBLIC, insecureReason: "This operation is used to seed the database with demo data.") {
+  user_insertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440000",
+      username: "demouser1",
+      email: "demouser1@example.com",
+      createdAt: "2024-01-01T00:00:00Z",
+      displayName: "Demo User One"
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440001",
+      username: "demouser2",
+      email: "demouser2@example.com",
+      createdAt: "2024-01-01T00:00:00Z",
+      displayName: "Demo User Two"
+    }
+  ])
+  team_insertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440002",
+      name: "Example Team 1",
+      sport: "Football",
+      country: "USA"
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440003",
+      name: "Example Team 2",
+      sport: "Basketball",
+      country: "Canada"
+    }
+  ])
+  post_insertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440004",
+      userId: "550e8400-e29b-41d4-a716-446655440000",
+      content: "Example post by demouser1",
+      createdAt: "2024-01-02T00:00:00Z"
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440005",
+      userId: "550e8400-e29b-41d4-a716-446655440001",
+      content: "Example post by demouser2",
+      createdAt: "2024-01-02T00:00:00Z"
+    }
+  ])
+  follow_insertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440006",
+      followerId: "550e8400-e29b-41d4-a716-446655440000",
+      followedUserId: "550e8400-e29b-41d4-a716-446655440001",
+      createdAt: "2024-01-03T00:00:00Z"
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440007",
+      followerId: "550e8400-e29b-41d4-a716-446655440001",
+      followedTeamId: "550e8400-e29b-41d4-a716-446655440002",
+      createdAt: "2024-01-03T00:00:00Z"
+    }
+  ])
+  comment_insertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440008",
+      userId: "550e8400-e29b-41d4-a716-446655440000",
+      postId: "550e8400-e29b-41d4-a716-446655440004",
+      content: "First comment!",
+      createdAt: "2024-01-04T00:00:00Z"
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440009",
+      userId: "550e8400-e29b-41d4-a716-446655440001",
+      postId: "550e8400-e29b-41d4-a716-446655440005",
+      content: "Another comment!",
+      createdAt: "2024-01-04T00:00:00Z"
+    }
+  ])
+}

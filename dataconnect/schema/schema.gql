@@ -1,0 +1,44 @@
+type User @table {
+  username: String!
+  email: String!
+  createdAt: Timestamp!
+  displayName: String
+  photoUrl: String
+  bio: String
+  favoriteSports: [String]
+  favoriteTeams: [String]
+}
+
+type Post @table {
+  content: String!
+  createdAt: Timestamp!
+  user: User
+  imageUrl: String
+  videoUrl: String
+  sportTags: [String]
+  teamTags: [String]
+  location: String
+}
+
+type Comment @table {
+  content: String!
+  createdAt: Timestamp!
+  user: User
+  post: Post
+}
+
+type Team @table {
+  name: String!
+  sport: String!
+  country: String!
+  logoUrl: String
+  officialWebsite: String
+  league: String
+}
+
+type Follow @table {
+  createdAt: Timestamp!
+  follower: User!
+  followedUser: User
+  followedTeam: Team
+}
